@@ -26,17 +26,11 @@ use Syndesi\CypherEntityManager\Helper\LifecycleEventHelper;
 
 class EntityManager implements EntityManagerInterface
 {
-    /**
-     * @phpstan-ignore missingType.generics
-     */
     private ClientInterface $client;
     private ?LoggerInterface $logger;
     private ActionCypherElementQueueInterface $queue;
     private EventDispatcherInterface $dispatcher;
 
-    /**
-     * @phpstan-ignore missingType.generics
-     */
     public function __construct(ClientInterface $client, EventDispatcherInterface $dispatcher, ?LoggerInterface $logger = null)
     {
         $this->client = $client;
@@ -45,6 +39,7 @@ class EntityManager implements EntityManagerInterface
         $this->queue = new SimpleActionCypherElementQueue();
     }
 
+    #[\Override]
     public function add(ActionType $actionType, NodeInterface|
     RelationInterface|
     NodeIndexInterface|
@@ -60,6 +55,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function create(NodeInterface|
     RelationInterface|
     NodeIndexInterface|
@@ -74,6 +70,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function merge(NodeInterface|
     RelationInterface|
     SimilarNodeQueueInterface|
@@ -84,6 +81,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function delete(NodeInterface|
     RelationInterface|
     NodeIndexInterface|
@@ -98,6 +96,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function flush(): self
     {
         $this->queue->preFlush();
@@ -119,7 +118,7 @@ class EntityManager implements EntityManagerInterface
             ]);
             $actionCypherElementToStatementEvent = $this->dispatcher->dispatch($actionCypherElementToStatementEvent);
 
-            if (!($actionCypherElementToStatementEvent instanceof ActionCypherElementToStatementEvent)) {
+            if (!$actionCypherElementToStatementEvent instanceof ActionCypherElementToStatementEvent) {
                 throw new \LogicException('Event is not of type ActionCypherElementToStatementEvent');
             }
             $statement = $actionCypherElementToStatementEvent->getStatement();
@@ -149,6 +148,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function clear(): self
     {
         $this->queue->clear();
@@ -156,6 +156,7 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
+    #[\Override]
     public function replaceQueue(ActionCypherElementQueueInterface $queue): self
     {
         foreach ($this->queue as $actionCypherElement) {
@@ -169,14 +170,13 @@ class EntityManager implements EntityManagerInterface
         return $this;
     }
 
-    /**
-     * @phpstan-ignore missingType.generics
-     */
+    #[\Override]
     public function getClient(): ClientInterface
     {
         return $this->client;
     }
 
+    #[\Override]
     public function run(string $statement): mixed
     {
         return $this->client->run($statement);

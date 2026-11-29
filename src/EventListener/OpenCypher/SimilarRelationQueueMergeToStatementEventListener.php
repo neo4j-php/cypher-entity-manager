@@ -22,6 +22,7 @@ class SimilarRelationQueueMergeToStatementEventListener implements OnActionCyphe
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -29,7 +30,7 @@ class SimilarRelationQueueMergeToStatementEventListener implements OnActionCyphe
         if (ActionType::MERGE !== $action) {
             return;
         }
-        if (!($element instanceof SimilarRelationQueueInterface)) {
+        if (!$element instanceof SimilarRelationQueueInterface) {
             return;
         }
 
@@ -42,6 +43,7 @@ class SimilarRelationQueueMergeToStatementEventListener implements OnActionCyphe
         ]);
     }
 
+    #[\Override]
     public static function similarRelationQueueStatement(SimilarRelationQueueInterface $similarRelationQueue): Statement
     {
         $batch = [];
@@ -78,14 +80,6 @@ class SimilarRelationQueueMergeToStatementEventListener implements OnActionCyphe
         $type = $firstRelation->getType();
         if (null === $type) {
             throw InvalidArgumentException::createForRelationTypeIsNull();
-        }
-
-        if (!$firstRelationStartNode) {
-            throw InvalidArgumentException::createForStartNodeIsNull();
-        }
-
-        if (!$firstRelationEndNode) {
-            throw InvalidArgumentException::createForEndNodeIsNull();
         }
 
         return new Statement(

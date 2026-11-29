@@ -16,6 +16,7 @@ class RelationPreCreateEvent implements RelationPreCreateEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

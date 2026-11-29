@@ -16,6 +16,7 @@ class RelationIndexPostDeleteEvent implements RelationIndexPostDeleteEventInterf
     {
     }
 
+    #[\Override]
     public function getElement(): RelationIndexInterface
     {
         return $this->element;

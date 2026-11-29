@@ -16,6 +16,7 @@ class NodeIndexPostDeleteEvent implements NodeIndexPostDeleteEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeIndexInterface
     {
         return $this->element;

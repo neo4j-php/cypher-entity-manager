@@ -29,11 +29,13 @@ class ActionCypherElement implements ActionCypherElementInterface
     ) {
     }
 
+    #[\Override]
     public function getAction(): ActionType
     {
         return $this->actionType;
     }
 
+    #[\Override]
     public function getElement(): NodeInterface|
     RelationInterface|
     NodeConstraintInterface|

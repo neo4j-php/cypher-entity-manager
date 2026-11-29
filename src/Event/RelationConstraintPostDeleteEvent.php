@@ -16,6 +16,7 @@ class RelationConstraintPostDeleteEvent implements RelationConstraintPostDeleteE
     {
     }
 
+    #[\Override]
     public function getElement(): RelationConstraintInterface
     {
         return $this->element;

@@ -8,5 +8,6 @@ use Syndesi\CypherDataStructures\Contract\NodeIndexInterface;
 
 interface NodeIndexPostCreateEventInterface extends PostCreateEventInterface
 {
+    #[\Override]
     public function getElement(): NodeIndexInterface;
 }

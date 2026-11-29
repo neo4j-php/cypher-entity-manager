@@ -20,6 +20,7 @@ class NodeDeleteToStatementEventListener implements OnActionCypherElementToState
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -27,7 +28,7 @@ class NodeDeleteToStatementEventListener implements OnActionCypherElementToState
         if (ActionType::DELETE !== $action) {
             return;
         }
-        if (!($element instanceof NodeInterface)) {
+        if (!$element instanceof NodeInterface) {
             return;
         }
 
@@ -40,6 +41,7 @@ class NodeDeleteToStatementEventListener implements OnActionCypherElementToState
         ]);
     }
 
+    #[\Override]
     public static function nodeStatement(NodeInterface $node): Statement
     {
         return new Statement(

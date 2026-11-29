@@ -16,6 +16,7 @@ class RelationConstraintPreCreateEvent implements RelationConstraintPreCreateEve
     {
     }
 
+    #[\Override]
     public function getElement(): RelationConstraintInterface
     {
         return $this->element;

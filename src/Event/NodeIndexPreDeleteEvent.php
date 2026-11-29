@@ -16,6 +16,7 @@ class NodeIndexPreDeleteEvent implements NodeIndexPreDeleteEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeIndexInterface
     {
         return $this->element;

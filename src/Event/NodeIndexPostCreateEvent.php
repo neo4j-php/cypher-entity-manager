@@ -16,6 +16,7 @@ class NodeIndexPostCreateEvent implements NodeIndexPostCreateEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeIndexInterface
     {
         return $this->element;

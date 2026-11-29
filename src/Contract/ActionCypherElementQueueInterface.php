@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Syndesi\CypherEntityManager\Contract;
 
-use Iterator;
-
 /**
- * @extends Iterator<int, ActionCypherElementInterface>
+ * @extends \Iterator<int, ActionCypherElementInterface>
  */
 interface ActionCypherElementQueueInterface extends \Iterator
 {

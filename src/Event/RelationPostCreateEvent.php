@@ -16,6 +16,7 @@ class RelationPostCreateEvent implements RelationPostCreateEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

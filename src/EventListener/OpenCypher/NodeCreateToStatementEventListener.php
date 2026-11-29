@@ -19,6 +19,7 @@ class NodeCreateToStatementEventListener implements OnActionCypherElementToState
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -26,7 +27,7 @@ class NodeCreateToStatementEventListener implements OnActionCypherElementToState
         if (ActionType::CREATE !== $action) {
             return;
         }
-        if (!($element instanceof NodeInterface)) {
+        if (!$element instanceof NodeInterface) {
             return;
         }
 
@@ -39,6 +40,7 @@ class NodeCreateToStatementEventListener implements OnActionCypherElementToState
         ]);
     }
 
+    #[\Override]
     public static function nodeStatement(NodeInterface $node): Statement
     {
         $propertyString = [];

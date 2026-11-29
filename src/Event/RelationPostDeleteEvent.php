@@ -16,6 +16,7 @@ class RelationPostDeleteEvent implements RelationPostDeleteEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

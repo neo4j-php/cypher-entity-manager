@@ -16,6 +16,7 @@ class RelationIndexPostCreateEvent implements RelationIndexPostCreateEventInterf
     {
     }
 
+    #[\Override]
     public function getElement(): RelationIndexInterface
     {
         return $this->element;

@@ -13,6 +13,7 @@ use Syndesi\CypherDataStructures\Contract\RelationInterface;
 
 interface PreCreateEventInterface extends LifecycleEventInterface
 {
+    #[\Override]
     public function getElement(): NodeInterface|
     RelationInterface|
     NodeIndexInterface|

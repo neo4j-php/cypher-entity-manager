@@ -13,6 +13,7 @@ use Syndesi\CypherDataStructures\Contract\RelationInterface;
 
 interface PreDeleteEventInterface extends LifecycleEventInterface
 {
+    #[\Override]
     public function getElement(): NodeInterface|
     RelationInterface|
     NodeIndexInterface|

@@ -21,6 +21,7 @@ class SimilarNodeQueueMergeToStatementEventListener implements OnActionCypherEle
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -28,7 +29,7 @@ class SimilarNodeQueueMergeToStatementEventListener implements OnActionCypherEle
         if (ActionType::MERGE !== $action) {
             return;
         }
-        if (!($element instanceof SimilarNodeQueueInterface)) {
+        if (!$element instanceof SimilarNodeQueueInterface) {
             return;
         }
 
@@ -41,6 +42,7 @@ class SimilarNodeQueueMergeToStatementEventListener implements OnActionCypherEle
         ]);
     }
 
+    #[\Override]
     public static function similarNodeQueueStatement(SimilarNodeQueueInterface $similarNodeQueue): Statement
     {
         $batch = [];

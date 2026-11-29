@@ -21,6 +21,7 @@ class RelationDeleteToStatementEventListener implements OnActionCypherElementToS
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -28,7 +29,7 @@ class RelationDeleteToStatementEventListener implements OnActionCypherElementToS
         if (ActionType::DELETE !== $action) {
             return;
         }
-        if (!($element instanceof RelationInterface)) {
+        if (!$element instanceof RelationInterface) {
             return;
         }
 
@@ -41,6 +42,7 @@ class RelationDeleteToStatementEventListener implements OnActionCypherElementToS
         ]);
     }
 
+    #[\Override]
     public static function relationStatement(RelationInterface $relation): Statement
     {
         $type = $relation->getType();

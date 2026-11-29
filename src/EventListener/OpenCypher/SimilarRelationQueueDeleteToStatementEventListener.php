@@ -22,6 +22,7 @@ class SimilarRelationQueueDeleteToStatementEventListener implements OnActionCyph
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -29,7 +30,7 @@ class SimilarRelationQueueDeleteToStatementEventListener implements OnActionCyph
         if (ActionType::DELETE !== $action) {
             return;
         }
-        if (!($element instanceof SimilarRelationQueueInterface)) {
+        if (!$element instanceof SimilarRelationQueueInterface) {
             return;
         }
 
@@ -42,6 +43,7 @@ class SimilarRelationQueueDeleteToStatementEventListener implements OnActionCyph
         ]);
     }
 
+    #[\Override]
     public static function similarRelationQueueStatement(SimilarRelationQueueInterface $similarRelationQueue): Statement
     {
         $batch = [];
@@ -77,14 +79,6 @@ class SimilarRelationQueueDeleteToStatementEventListener implements OnActionCyph
         $type = $firstRelation->getType();
         if (null === $type) {
             throw InvalidArgumentException::createForRelationTypeIsNull();
-        }
-
-        if (null === $firstRelationStartNode) {
-            throw InvalidArgumentException::createForStartNodeIsNull();
-        }
-
-        if (null === $firstRelationEndNode) {
-            throw InvalidArgumentException::createForEndNodeIsNull();
         }
 
         return new Statement(
