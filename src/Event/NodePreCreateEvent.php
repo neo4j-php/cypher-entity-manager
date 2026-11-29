@@ -16,6 +16,7 @@ class NodePreCreateEvent implements NodePreCreateEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeInterface
     {
         return $this->element;

@@ -4,9 +4,6 @@
 ![Packagist Version](https://img.shields.io/packagist/v/syndesi/cypher-entity-manager)
 ![Packagist Downloads](https://img.shields.io/packagist/dm/syndesi/cypher-entity-manager)
 
-[![Test Coverage](https://api.codeclimate.com/v1/badges/ecd3da92ddb4d8ac99a5/test_coverage)](https://codeclimate.com/github/Syndesi/cypher-entity-manager/test_coverage)
-[![Maintainability](https://api.codeclimate.com/v1/badges/ecd3da92ddb4d8ac99a5/maintainability)](https://codeclimate.com/github/Syndesi/cypher-entity-manager/maintainability)
-
 # Syndesi's Cypher Entity Manager
 
 This library provides an entity manager for Cypher data types.  

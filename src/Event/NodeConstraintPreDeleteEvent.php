@@ -16,6 +16,7 @@ class NodeConstraintPreDeleteEvent implements NodeConstraintPreDeleteEventInterf
     {
     }
 
+    #[\Override]
     public function getElement(): NodeConstraintInterface
     {
         return $this->element;

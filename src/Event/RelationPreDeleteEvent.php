@@ -16,6 +16,7 @@ class RelationPreDeleteEvent implements RelationPreDeleteEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

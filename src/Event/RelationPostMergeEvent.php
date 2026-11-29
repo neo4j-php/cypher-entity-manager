@@ -16,6 +16,7 @@ class RelationPostMergeEvent implements RelationPostMergeEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

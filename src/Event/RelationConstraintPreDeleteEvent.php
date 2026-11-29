@@ -16,6 +16,7 @@ class RelationConstraintPreDeleteEvent implements RelationConstraintPreDeleteEve
     {
     }
 
+    #[\Override]
     public function getElement(): RelationConstraintInterface
     {
         return $this->element;

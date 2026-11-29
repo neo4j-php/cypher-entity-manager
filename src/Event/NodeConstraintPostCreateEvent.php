@@ -16,6 +16,7 @@ class NodeConstraintPostCreateEvent implements NodeConstraintPostCreateEventInte
     {
     }
 
+    #[\Override]
     public function getElement(): NodeConstraintInterface
     {
         return $this->element;

@@ -16,6 +16,7 @@ class NodeConstraintPreCreateEvent implements NodeConstraintPreCreateEventInterf
     {
     }
 
+    #[\Override]
     public function getElement(): NodeConstraintInterface
     {
         return $this->element;

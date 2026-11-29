@@ -16,6 +16,7 @@ class RelationPreMergeEvent implements RelationPreMergeEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): RelationInterface
     {
         return $this->element;

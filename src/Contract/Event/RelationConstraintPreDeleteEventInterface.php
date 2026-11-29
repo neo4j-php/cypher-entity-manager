@@ -8,5 +8,6 @@ use Syndesi\CypherDataStructures\Contract\RelationConstraintInterface;
 
 interface RelationConstraintPreDeleteEventInterface extends PreDeleteEventInterface
 {
+    #[\Override]
     public function getElement(): RelationConstraintInterface;
 }

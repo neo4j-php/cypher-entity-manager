@@ -8,5 +8,6 @@ use Syndesi\CypherDataStructures\Contract\RelationInterface;
 
 interface RelationPostMergeEventInterface extends PostMergeEventInterface
 {
+    #[\Override]
     public function getElement(): RelationInterface;
 }

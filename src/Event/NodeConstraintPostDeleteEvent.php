@@ -16,6 +16,7 @@ class NodeConstraintPostDeleteEvent implements NodeConstraintPostDeleteEventInte
     {
     }
 
+    #[\Override]
     public function getElement(): NodeConstraintInterface
     {
         return $this->element;

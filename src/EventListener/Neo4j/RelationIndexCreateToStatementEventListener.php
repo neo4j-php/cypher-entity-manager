@@ -19,6 +19,7 @@ class RelationIndexCreateToStatementEventListener implements OnActionCypherEleme
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -26,7 +27,7 @@ class RelationIndexCreateToStatementEventListener implements OnActionCypherEleme
         if (ActionType::CREATE !== $action) {
             return;
         }
-        if (!($element instanceof RelationIndexInterface)) {
+        if (!$element instanceof RelationIndexInterface) {
             return;
         }
 
@@ -39,6 +40,7 @@ class RelationIndexCreateToStatementEventListener implements OnActionCypherEleme
         ]);
     }
 
+    #[\Override]
     public static function relationIndexStatement(RelationIndexInterface $relationIndex): Statement
     {
         $relationType = $relationIndex->getType();

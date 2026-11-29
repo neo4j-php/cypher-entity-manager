@@ -16,6 +16,7 @@ class RelationConstraintPostCreateEvent implements RelationConstraintPostCreateE
     {
     }
 
+    #[\Override]
     public function getElement(): RelationConstraintInterface
     {
         return $this->element;

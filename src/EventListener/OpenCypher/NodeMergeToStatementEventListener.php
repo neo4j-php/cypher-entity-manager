@@ -20,6 +20,7 @@ class NodeMergeToStatementEventListener implements OnActionCypherElementToStatem
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -27,7 +28,7 @@ class NodeMergeToStatementEventListener implements OnActionCypherElementToStatem
         if (ActionType::MERGE !== $action) {
             return;
         }
-        if (!($element instanceof NodeInterface)) {
+        if (!$element instanceof NodeInterface) {
             return;
         }
 
@@ -40,6 +41,7 @@ class NodeMergeToStatementEventListener implements OnActionCypherElementToStatem
         ]);
     }
 
+    #[\Override]
     public static function nodeStatement(NodeInterface $node): Statement
     {
         return new Statement(

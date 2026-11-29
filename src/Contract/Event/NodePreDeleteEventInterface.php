@@ -8,5 +8,6 @@ use Syndesi\CypherDataStructures\Contract\NodeInterface;
 
 interface NodePreDeleteEventInterface extends PreDeleteEventInterface
 {
+    #[\Override]
     public function getElement(): NodeInterface;
 }

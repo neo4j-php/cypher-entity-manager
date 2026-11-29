@@ -8,5 +8,6 @@ use Syndesi\CypherDataStructures\Contract\RelationInterface;
 
 interface RelationPostDeleteEventInterface extends PostDeleteEventInterface
 {
+    #[\Override]
     public function getElement(): RelationInterface;
 }

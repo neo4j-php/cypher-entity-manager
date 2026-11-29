@@ -16,6 +16,7 @@ class NodePreMergeEvent implements NodePreMergeEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeInterface
     {
         return $this->element;

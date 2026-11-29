@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Syndesi\CypherEntityManager\Tests\FeatureTest;
 
+use Laudis\Neo4j\Exception\Neo4jException;
 use Syndesi\CypherDataStructures\Type\RelationConstraint;
 use Syndesi\CypherEntityManager\Tests\FeatureTestCase;
 use Syndesi\CypherEntityManager\Type\EntityManager;
@@ -26,7 +27,14 @@ class RelationConstraintFeatureTest extends FeatureTestCase
         $em = $this->container->get(EntityManager::class);
         $this->assertConstraintDoesNotExist('constraint_relation_a');
         $em->create($relationConstraintA);
-        $em->flush();
+        try {
+            $em->flush();
+        } catch (Neo4jException $e) {
+            if (str_contains($e->getMessage(), 'requires Neo4j Enterprise Edition')) {
+                $this->markTestSkipped('Relationship property existence constraints require Neo4j Enterprise Edition.');
+            }
+            throw $e;
+        }
         $this->assertConstraintExist('constraint_relation_a');
         $this->assertConstraintDoesNotExist('constraint_relation_b');
         $em->create($relationConstraintB);

@@ -19,6 +19,7 @@ class NodeConstraintCreateToStatementEventListener implements OnActionCypherElem
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -26,7 +27,7 @@ class NodeConstraintCreateToStatementEventListener implements OnActionCypherElem
         if (ActionType::CREATE !== $action) {
             return;
         }
-        if (!($element instanceof NodeConstraintInterface)) {
+        if (!$element instanceof NodeConstraintInterface) {
             return;
         }
 
@@ -39,6 +40,7 @@ class NodeConstraintCreateToStatementEventListener implements OnActionCypherElem
         ]);
     }
 
+    #[\Override]
     public static function nodeConstraintStatement(NodeConstraintInterface $nodeConstraint): Statement
     {
         $name = $nodeConstraint->getName();

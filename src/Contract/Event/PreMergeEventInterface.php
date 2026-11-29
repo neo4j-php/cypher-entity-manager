@@ -9,5 +9,6 @@ use Syndesi\CypherDataStructures\Contract\RelationInterface;
 
 interface PreMergeEventInterface extends LifecycleEventInterface
 {
+    #[\Override]
     public function getElement(): NodeInterface|RelationInterface;
 }

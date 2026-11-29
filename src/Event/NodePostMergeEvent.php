@@ -16,6 +16,7 @@ class NodePostMergeEvent implements NodePostMergeEventInterface
     {
     }
 
+    #[\Override]
     public function getElement(): NodeInterface
     {
         return $this->element;

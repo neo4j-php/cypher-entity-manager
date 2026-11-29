@@ -19,6 +19,7 @@ class RelationConstraintCreateToStatementEventListener implements OnActionCypher
     {
     }
 
+    #[\Override]
     public function onActionCypherElementToStatementEvent(ActionCypherElementToStatementEvent $event): void
     {
         $action = $event->getActionCypherElement()->getAction();
@@ -26,7 +27,7 @@ class RelationConstraintCreateToStatementEventListener implements OnActionCypher
         if (ActionType::CREATE !== $action) {
             return;
         }
-        if (!($element instanceof RelationConstraintInterface)) {
+        if (!$element instanceof RelationConstraintInterface) {
             return;
         }
 
@@ -39,6 +40,7 @@ class RelationConstraintCreateToStatementEventListener implements OnActionCypher
         ]);
     }
 
+    #[\Override]
     public static function relationConstraintStatement(RelationConstraintInterface $relationConstraint): Statement
     {
         $name = $relationConstraint->getName();

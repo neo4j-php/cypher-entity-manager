@@ -22,26 +22,31 @@ class SimilarNodeQueue implements SimilarNodeQueueInterface
         $this->queue = new \SplQueue();
     }
 
+    #[\Override]
     public function current(): mixed
     {
         return $this->queue->current();
     }
 
+    #[\Override]
     public function next(): void
     {
         $this->queue->next();
     }
 
+    #[\Override]
     public function key(): mixed
     {
         return $this->queue->key();
     }
 
+    #[\Override]
     public function valid(): bool
     {
         return $this->queue->valid();
     }
 
+    #[\Override]
     public function rewind(): void
     {
         $this->queue->rewind();
@@ -50,6 +55,7 @@ class SimilarNodeQueue implements SimilarNodeQueueInterface
     /**
      * @throws InvalidArgumentException
      */
+    #[\Override]
     public function enqueue(NodeInterface $node): SimilarNodeQueueInterface
     {
         if (null === $this->nodeStructure) {
@@ -63,16 +69,19 @@ class SimilarNodeQueue implements SimilarNodeQueueInterface
         return $this;
     }
 
+    #[\Override]
     public function dequeue(): ?NodeInterface
     {
         return $this->queue->dequeue();
     }
 
+    #[\Override]
     public function count(): int
     {
         return $this->queue->count();
     }
 
+    #[\Override]
     public function supports(NodeInterface $node): bool
     {
         if (null === $this->nodeStructure) {
